@@ -1,0 +1,11 @@
+[
+  {
+    "number": 1,
+    "title": "노후 의존성·위생 정비",
+    "state": "closed",
+    "description": "eGovFrame 기여 로드맵 추적분",
+    "created_at": "2026-10-25T15:58:22Z",
+    "closed_at": "2026-12-27T09:50:30Z",
+    "closed_issues": 5
+  }
+]

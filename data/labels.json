@@ -1,0 +1,87 @@
+[
+  {
+    "name": "accessibility",
+    "color": "f143ab",
+    "description": "Barrier affecting people with disabilities"
+  },
+  {
+    "name": "area:docs",
+    "color": "DDF4FF",
+    "description": "Issue area"
+  },
+  {
+    "name": "area:infra",
+    "color": "6E7B8B",
+    "description": "Issue area"
+  },
+  {
+    "name": "area:server",
+    "color": "A0C4FF",
+    "description": "Issue area"
+  },
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Something isn't working"
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Improvements or additions to documentation"
+  },
+  {
+    "name": "duplicate",
+    "color": "cfd3d7",
+    "description": "This issue or pull request already exists"
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "New feature or request"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Good for newcomers"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Extra attention is needed"
+  },
+  {
+    "name": "invalid",
+    "color": "e4e669",
+    "description": "This doesn't seem right"
+  },
+  {
+    "name": "question",
+    "color": "d876e3",
+    "description": "Further information is requested"
+  },
+  {
+    "name": "type:bug",
+    "color": "d73a4a",
+    "description": "Issue type"
+  },
+  {
+    "name": "type:docs",
+    "color": "0075ca",
+    "description": "Issue type"
+  },
+  {
+    "name": "type:feature",
+    "color": "0E8A16",
+    "description": "Issue type"
+  },
+  {
+    "name": "type:update",
+    "color": "006b75",
+    "description": "Issue type"
+  },
+  {
+    "name": "wontfix",
+    "color": "ffffff",
+    "description": "This will not be worked on"
+  }
+]

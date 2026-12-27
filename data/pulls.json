@@ -1,0 +1,815 @@
+[
+  {
+    "id": 6135604826,
+    "number": 6,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/6",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T13:56:25Z",
+    "updated_at": "2026-10-31T14:00:14Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/5\n\n## 수정 사유\n\n- [ ] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [X] 기타\n\n`android-studio/*/.gradle/4.10.1/` 하위 빌드 캐시 394건이 커밋되어 있었습니다.\n\n## 수정된 소스 내용\n\n- 추적 중인 `.gradle/` 394건을 인덱스에서 제거했습니다(`git rm --cached`). 히스토리는 건드리지 않았습니다.\n- `.gitignore`에는 `.gradle/`·`**/.gradle/` 규칙이 이미 있어 새로 추가하지 않았습니다.\n- `gradle-wrapper.jar` 등 래퍼 파일은 건드리지 않았습니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n빌드 캐시 추적 해제로 코드 변경이 없습니다. `git ls-files | grep .gradle/`이 0건인지 확인했습니다.\n\n## 테스트 브라우저\n\n- [ ] Chrome\n- [ ] Firefox\n- [ ] Edge\n- [ ] Safari\n- [ ] Opera\n- [ ] Internet Explorer\n- [X] 기타\n\n해당 없음: 빌드·브라우저 동작에 영향을 주는 변경이 아닙니다.\n\n## 확인 항목\n\n- [X] 추적 파일 0건 확인\n- [X] `.gitignore` 규칙 존재 확인\n- [ ] maintainer 리뷰 대기",
+    "title": "infra: 커밋된 Gradle 빌드 캐시 추적 해제",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:00:11Z",
+    "labels": [
+      "area:infra",
+      "type:feature"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "infra/remove-gradle-cache",
+    "head_sha": "33dd568b0549253704e07bdd4c2ec7eb47e2da43",
+    "merged_at": "2026-10-31T14:00:11Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "da1bedfecb6eeae47beb0e654959a9e06164c9e0",
+    "archive_sha": "722bf1f8ad6a3d6f608b373948f2d2cb9035ffda",
+    "commits": [
+      {
+        "sha": "33dd568b0549253704e07bdd4c2ec7eb47e2da43",
+        "archive_sha": "276a2aa8373c40379a4944874ad5131248bb2021",
+        "author": "leejongyoung",
+        "date": "2026-10-31T13:56:13Z",
+        "message": "infra: 커밋된 Gradle 빌드 캐시 추적 해제"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6135616560,
+    "number": 7,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/7",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T13:57:32Z",
+    "updated_at": "2026-10-31T14:00:18Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/3\n\n## 수정 사유\n\n- [ ] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [X] 기타\n\nLegacy 통합 저장소 README에 배지가 없어 동일 양식으로 추가합니다.\n\n## 수정된 소스 내용\n\n- `README.md` 상단에만 배지 3개를 추가했습니다. 코드 변경은 없습니다.\n- 버전 근거(이 저장소에서 확인한 값만 사용):\n  - eGovFrame 3.10: `web-guide/pom.xml`의 `egovframework.rte.version` 3.10.0. 이 저장소는 4.3.x 이하 Legacy이며 런타임 3.10.0은 3.10 계열입니다.\n  - Java 8: `web-guide/pom.xml`의 컴파일러 `source/target` 1.8.\n  - Spring Framework 4.3.25: `web-guide/pom.xml`의 `spring.maven.artifact.version` 4.3.25.RELEASE.\n- eGovFrame 로고는 data URI 임베드이며 형제 저장소와 같은 SVG를 썼습니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\nREADME 문서만 바뀌므로 JUnit 대상 코드가 없습니다. 대신 3개 배지 URL 전부가 shields.io에서 `HTTP 200`으로 응답하는지 확인했습니다.\n\n## 테스트 브라우저\n\n- [ ] Chrome\n- [ ] Firefox\n- [ ] Edge\n- [ ] Safari\n- [ ] Opera\n- [ ] Internet Explorer\n- [X] 기타\n\nGitHub의 README 렌더링 화면으로 확인합니다. 브라우저 동작에 영향을 주는 변경이 아닙니다.\n\n## 확인 항목\n\n- [X] 3개 배지 URL `HTTP 200` 확인\n- [X] 버전이 저장소 파일과 일치하는지 확인\n- [ ] maintainer 리뷰 대기",
+    "title": "docs: README eGovFrame 배지 추가",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:00:16Z",
+    "labels": [
+      "area:docs",
+      "type:docs"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "docs/readme-egovframe-badge",
+    "head_sha": "f914d6c3a7567187753f5522adac5f458b8849a0",
+    "merged_at": "2026-10-31T14:00:16Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "4489cd17e7c30043d8619c10542af53dd2f223e1",
+    "archive_sha": "9517c36e5a1e928b02cc86f41c650eecae9ddd2f",
+    "commits": [
+      {
+        "sha": "f914d6c3a7567187753f5522adac5f458b8849a0",
+        "archive_sha": "1125540580ef1edfac519f67b2e969f44ebef884",
+        "author": "leejongyoung",
+        "date": "2026-10-31T13:57:27Z",
+        "message": "docs: README eGovFrame 배지 추가"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6135630072,
+    "number": 8,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/8",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T13:58:52Z",
+    "updated_at": "2026-10-31T14:00:22Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/1 (databind)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/2 (core)\nhttps://github.com/eGovFramework/egovframe-mobile-device-api-legacy/issues/53 (upstream databind)\nhttps://github.com/eGovFramework/egovframe-mobile-device-api-legacy/issues/54 (upstream core)\n\n두 이슈가 함께 적용해야 한다고 명시되어 있어 하나로 묶었습니다.\n\n## 수정 사유\n\n- [X] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [ ] 기타\n\nDependabot 보안 업데이트. `web-guide`의 jackson 2.9.x를 2.18.11로 올립니다.\n\n## 수정된 소스 내용\n\n- `web-guide/pom.xml`: `jackson-core` 2.9.10 → 2.18.11, `jackson-annotations` 2.9.10 → 2.18.11, `jackson-databind` 2.9.10.5 → 2.18.11.\n- 코드 변경은 없습니다. Spring 4.3.25와의 호환성은 빌드로 확인했습니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n`web-guide`에 단위 테스트 소스가 없어 `mvn package`로 컴파일·패키징을 검증했습니다(JDK 8, Zulu 8.98).\n\n## 테스트 브라우저\n\n- [ ] Chrome\n- [ ] Firefox\n- [ ] Edge\n- [ ] Safari\n- [ ] Opera\n- [ ] Internet Explorer\n- [X] 기타\n\n해당 없음: 서버 의존성 버전 변경입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`. 산출물 `Template-DeviceAPI-Total_Web-3.10.0.war`의 `WEB-INF/lib`에 `jackson-core/annotations/databind-2.18.11.jar`가 들어감을 확인했습니다.\n- 변경 전 `work` 기준선도 `mvn test` `BUILD SUCCESS`이므로 회귀가 없습니다.\n\n## 확인 항목\n\n- [X] 3개 아티팩트 버전 확인\n- [X] war 패키징 성공 및 lib 포함 확인\n- [ ] maintainer 리뷰 대기\n\n## 한계·미실행 항목\n\n- 실행 중인 서버에서의 API 동작 확인은 미실행입니다.",
+    "title": "deps: jackson 2.9.x → 2.18.11 (보안 업데이트)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:00:20Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "deps/jackson-2.18",
+    "head_sha": "e4e573812ec23dc7d63ee34ac96242367eb85024",
+    "merged_at": "2026-10-31T14:00:20Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "751e3db3f0613c376120d7b7a06599b29d96cbb1",
+    "archive_sha": "c619060c0bcf6e6c66a1a666511c3da4100f42de",
+    "commits": [
+      {
+        "sha": "e4e573812ec23dc7d63ee34ac96242367eb85024",
+        "archive_sha": "9d6b36a573b5e99ce6f4dc878e559f565174099d",
+        "author": "leejongyoung",
+        "date": "2026-10-31T13:58:39Z",
+        "message": "deps: jackson 2.9.x → 2.18.11 (보안 업데이트)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6135641001,
+    "number": 9,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/9",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T13:59:57Z",
+    "updated_at": "2026-10-31T14:00:26Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/4 (일부)\n\n## 수정 사유\n\n- [ ] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [X] 기타\n\n`jaxb-impl` 2.1.14(2007년)는 유지보수 종료됐습니다. 사용처를 확인한 결과 `com.sun.xml.bind` 구현체 직접 참조는 없고 `javax.xml.bind` API만 22개 파일에서 쓰므로, JDK 8 내장 JAXB로 충분해 의존성을 제거합니다.\n\n## 수정된 소스 내용\n\n- `web-guide/pom.xml`에서 `com.sun.xml.bind:jaxb-impl:2.1.14` 의존성을 제거했습니다. 코드 변경은 없습니다.\n- springfox 2.9.2와 json-lib 2.4는 이번 PR 범위가 아닙니다(아래 한계 참조).\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n`web-guide`에 단위 테스트 소스가 없어 `mvn package`로 컴파일·패키징을 검증했습니다(JDK 8).\n\n## 테스트 브라우저\n\n- [ ] Chrome\n- [ ] Firefox\n- [ ] Edge\n- [ ] Safari\n- [ ] Opera\n- [ ] Internet Explorer\n- [X] 기타\n\n해당 없음: 서버 의존성 제거입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`. 산출 war의 `WEB-INF/lib`에 jaxb 관련 jar가 없음을 확인했습니다.\n- 변경 전후 모두 빌드 성공이므로 회귀가 없습니다.\n\n## 확인 항목\n\n- [X] `com.sun.xml.bind` 직접 참조 없음 확인\n- [X] 제거 후 패키징 성공 확인\n- [ ] maintainer 리뷰 대기\n\n## 한계·미실행 항목\n\n- 실행 중인 서버에서의 XML 직렬화 동작 확인은 미실행입니다.\n- springfox 2.9.2 → springdoc-openapi 교체: iOS 컨트롤러 10여 개와 `swagger-servlet.xml`·`web.xml`에 걸쳐 있어 Spring 4.3/Java 8 환경에서 대규모 개편이 필요합니다. 실서버 검증 없이 진행할 수 없어 이번 PR에서 제외하고 이슈 #4에 남깁니다.\n- json-lib 2.4: 5개 파일에서 사용 중이라 Jackson 교체 시 컨트롤러 로직 수정이 필요합니다. 같은 이유로 제외하고 이슈 #4에 남깁니다.",
+    "title": "deps: 유지보수 종료된 jaxb-impl 2.1.14 제거",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:00:24Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "deps/remove-jaxb-impl",
+    "head_sha": "4daf49195fa8710ee3bccd3d1d500a699e48c6d8",
+    "merged_at": "2026-10-31T14:00:24Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "682fef64427b95f11d4781a9a68d98cc1ed0b373",
+    "archive_sha": "1aa3f4656dc44085697e02800909127451ab4887",
+    "commits": [
+      {
+        "sha": "4daf49195fa8710ee3bccd3d1d500a699e48c6d8",
+        "archive_sha": "e3002af0836ccad17f2f18353e1afddf9057cb82",
+        "author": "leejongyoung",
+        "date": "2026-10-31T13:59:52Z",
+        "message": "deps: 유지보수 종료된 jaxb-impl 2.1.14 제거"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6135670314,
+    "number": 10,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/10",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T14:02:45Z",
+    "updated_at": "2026-10-31T14:02:59Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/3 (후속 정합성 수정)\n\n## 수정 사유\n\n- [ ] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [X] 기타\n\n배지 추가(PR #7) 뒤 README를 다시 읽으니 버전 표기가 서로 어긋나는 두 곳이 있었습니다.\n\n## 수정된 소스 내용\n\n- 버전 매핑표: `4.3.x 이하 | 이 저장소` 행에 이 브랜치의 정확한 기준을 적었습니다(`3.10 기준: RTE 3.10.0, Spring 4.3.25`). 저장소 범위(`4.3.x 이하`)는 그대로 두고, 배지(`eGovFrame-3.10`)와 어긋나 보이지 않게 했습니다. 근거는 `web-guide/pom.xml`의 `egovframework.rte.version` 3.10.0과 지원 버전 표입니다.\n- 지원 버전 표: `jackson-databind 2.9.10.5` → `2.18.11`. PR #8 병합으로 실제 버전이 바뀌었는데 표가 옛날 값을 가리키고 있었습니다.\n- 나머지 표 항목(commons-fileupload 1.3.3, spring-security-crypto 4.2.20, swagger 2.9.2)은 `pom.xml`과 대조해 그대로 두었습니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n문서만 바뀌었습니다. 배지 URL 3개가 `HTTP 200`인지 다시 확인했습니다.\n\n## 테스트 브라우저\n\n- [ ] Chrome\n- [ ] Firefox\n- [ ] Edge\n- [ ] Safari\n- [ ] Opera\n- [ ] Internet Explorer\n- [X] 기타\n\nGitHub의 README 렌더링 화면으로 확인합니다.\n\n## 확인 항목\n\n- [X] 배지 버전과 표·pom 버전 일치 확인\n- [X] 배지 URL `HTTP 200` 재확인\n- [ ] maintainer 리뷰 대기",
+    "title": "docs: README 버전 표기 일관성 수정",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:02:57Z",
+    "labels": [
+      "area:docs",
+      "type:docs"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "docs/readme-version-consistency",
+    "head_sha": "0e177fa2d369097dc9891ed93edc962e6ca983c8",
+    "merged_at": "2026-10-31T14:02:57Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "cdab76742e0b8eae53821ed65547d92c535b04d8",
+    "archive_sha": "642be4979f3c8438a8af9c19d48259d5737e946f",
+    "commits": [
+      {
+        "sha": "0e177fa2d369097dc9891ed93edc962e6ca983c8",
+        "archive_sha": "5df5a5aa8f9a2a70ca0a6be2b0eb60b9ddcf5d8c",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:02:39Z",
+        "message": "docs: README 버전 표기 일관성 수정"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6135704277,
+    "number": 11,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/11",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T14:05:58Z",
+    "updated_at": "2026-10-31T14:06:10Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/3 (후속)\n\n## 수정 사유\n\n- [ ] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [X] 기타\n\n`[![eGovFrame](...)]`에 링크 대상이 없어 렌더링 시 대괄호가 그대로 보였습니다. 다른 배지(Java·Spring Framework)처럼 공식 사이트 링크를 답니다.\n\n## 수정된 소스 내용\n\n- `README.md` eGovFrame 배지에 `(https://www.egovframe.go.kr/)` 링크를 추가했습니다. 코드 변경은 없습니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n문서만 바뀌었습니다. 링크 대상이 `HTTP 200`으로 응답하는지 확인했습니다.\n\n## 테스트 브라우저\n\n- [ ] Chrome\n- [ ] Firefox\n- [ ] Edge\n- [ ] Safari\n- [ ] Opera\n- [ ] Internet Explorer\n- [X] 기타\n\nGitHub의 README 렌더링 화면으로 확인합니다.\n\n## 확인 항목\n\n- [X] 링크 `HTTP 200` 확인\n- [ ] maintainer 리뷰 대기",
+    "title": "docs: eGovFrame 배지에 공식 사이트 링크 추가",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:06:08Z",
+    "labels": [
+      "area:docs",
+      "type:docs"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "docs/badge-link",
+    "head_sha": "c4a60b7ac5002ebe9a4c87f0254bf8352a5daf46",
+    "merged_at": "2026-10-31T14:06:08Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "6c345744bb5d941523f0e25788f157213748790a",
+    "archive_sha": "35d63a304a9aba6886a905d4b65772765b69423e",
+    "commits": [
+      {
+        "sha": "c4a60b7ac5002ebe9a4c87f0254bf8352a5daf46",
+        "archive_sha": "aa0d15da43a259cf3dfeec89d12bcbc667ea65b3",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:05:53Z",
+        "message": "docs: eGovFrame 배지에 공식 사이트 링크 추가"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6135942302,
+    "number": 12,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/12",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T14:28:13Z",
+    "updated_at": "2026-10-31T14:41:00Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/eGovFramework/egovframe-mobile-device-api-legacy/issues/53 (databind, upstream)\nhttps://github.com/eGovFramework/egovframe-mobile-device-api-legacy/issues/54 (core, upstream)\n\n3.9.x 라인의 jackson 2.9.10/2.9.10.5 보안 업데이트입니다. upstream Dependabot PR(#53·#54)은 `main`만 대상으로 해서 이 라인에는 적용되지 않습니다.\n\n## 수정 사유\n\n- [X] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [ ] 기타\n\n## 수정된 소스 내용\n\n- `web-guide/pom.xml`: `jackson-core`·`jackson-annotations` 2.9.10 → 2.18.11, `jackson-databind` 2.9.10.5 → 2.18.11.\n- 기준선 수리(빌드 불가 상태였으므로 함께 수정, 동작 변경 없음):\n  - `json-simple` 1.1.1 중복 선언 1건 제거(FCM 주석 구역).\n  - public 클래스명과 파일명이 대소문자로 어긋난 11건을 파일명 일치로 변경(`*IosAPIController.java`).\n  - `DeviceAPIUploadExceptionHandler`에 누락된 `throws EgovBizException` 선언 추가(`work` 라인의 동일 수정과 같음).\n- 코드 로직 변경은 없습니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n단위 테스트 소스가 없어 `mvn package`로 컴파일·패키징을 검증했습니다(JDK 8).\n\n## 테스트 브라우저\n\n- [X] 기타\n\n해당 없음: 서버 의존성 버전 변경입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`. war의 `WEB-INF/lib`에 `jackson-*/2.18.11.jar` 3종 포함을 확인했습니다.\n- 기준선(`origin/3.9.x`)은 pom 중복 선언으로 빌드 자체가 안 됐으므로, 회귀 비교 대신 수정 전후 상태를 위에 적었습니다.\n\n## 확인 항목\n\n- [X] 3종 버전 확인\n- [X] war 패키징 성공 및 lib 포함 확인\n- [ ] maintainer 리뷰 대기\n\n## 한계·미실행 항목\n\n- 실행 중인 서버에서의 동작 확인은 미실행입니다.\n- 이 PR은 미러(`origin/3.9.x` = upstream 미러)를 오염시키지 않기 위해 병합하지 않고 검토 기록으로 둡니다. 실제 반영은 upstream 해당 브랜치 대상 PR로 진행해야 합니다.",
+    "title": "fix: jackson 2.9.x → 2.18.11 (3.9.x 보안 업데이트)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:31:36Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "3.9.x",
+    "head": "deps/jackson-2.18-3.9.x",
+    "head_sha": "9cfa60a3069980f41a8cfe15dccfeb3c281de416",
+    "merged_at": "2026-10-31T14:31:36Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "dcea14bb09101c7bc04ec8e890d4eeacf266de67",
+    "archive_sha": "6a2b4cc6f8ea1e30fa3098f34585a8ba47301b20",
+    "commits": [
+      {
+        "sha": "9cfa60a3069980f41a8cfe15dccfeb3c281de416",
+        "archive_sha": "cbf3dc80beebfc9d9d7ab3973e465a9c8bd50ba2",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:28:07Z",
+        "message": "fix: jackson 2.9.x → 2.18.11 (3.9.x 보안 업데이트)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6135957981,
+    "number": 13,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/13",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T14:29:42Z",
+    "updated_at": "2026-10-31T14:40:59Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/eGovFramework/egovframe-mobile-device-api-legacy/issues/53 (databind, upstream)\nhttps://github.com/eGovFramework/egovframe-mobile-device-api-legacy/issues/54 (core, upstream)\n\n3.10.x 라인의 jackson 2.9.10/2.9.10.5 보안 업데이트입니다. upstream Dependabot PR(#53·#54)은 `main`만 대상으로 해서 이 라인에는 적용되지 않습니다.\n\n## 수정 사유\n\n- [X] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [ ] 기타\n\n## 수정된 소스 내용\n\n- `web-guide/pom.xml`: `jackson-core`·`jackson-annotations` 2.9.10 → 2.18.11, `jackson-databind` 2.9.10.5 → 2.18.11.\n- 기준선 수리(빌드 불가 상태였으므로 함께 수정, 동작 변경 없음):\n  - public 클래스명과 파일명이 대소문자로 어긋난 11건을 파일명 일치로 변경(`*IosAPIController.java`).\n  - `InterfaceAndroidAPIDAO`·`InterfaceiOSAPIDAO`에 누락된 `selectInterfaceInfoByUserId`·`deleteInterfaceInfoByUserId` 추가(`work` 라인의 동일 수정과 같고, 매퍼 XML의 해당 statement는 이미 있음).\n  - `DeviceAPIUploadExceptionHandler`에 누락된 `throws EgovBizException` 선언 추가(`work` 라인과 같음).\n- 코드 로직 변경은 없습니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n단위 테스트 소스가 없어 `mvn package`로 컴파일·패키징을 검증했습니다(JDK 8).\n\n## 테스트 브라우저\n\n- [X] 기타\n\n해당 없음: 서버 의존성 버전 변경입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`. war의 `WEB-INF/lib`에 `jackson-{core,annotations,databind}-2.18.11.jar` 포함을 확인했습니다.\n- 기준선(`origin/3.10.x`)은 파일명 오류·누락 메서드로 컴파일 자체가 안 됐으므로, 회귀 비교 대신 수정 전후 상태를 위에 적었습니다.\n\n## 확인 항목\n\n- [X] 3종 버전 확인\n- [X] war 패키징 성공 및 lib 포함 확인\n- [ ] maintainer 리뷰 대기\n\n## 한계·미실행 항목\n\n- 실행 중인 서버에서의 동작 확인은 미실행입니다.\n- 이 PR은 미러(`origin/3.10.x` = upstream 미러)를 오염시키지 않기 위해 병합하지 않고 검토 기록으로 둡니다. 실제 반영은 upstream 해당 브랜치 대상 PR로 진행해야 합니다.",
+    "title": "fix: jackson 2.9.x → 2.18.11 (3.10.x 보안 업데이트)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:31:39Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "3.10.x",
+    "head": "deps/jackson-2.18-3.10.x",
+    "head_sha": "50e26f712a4b808766cd69cca06ba45e2b0b90fd",
+    "merged_at": "2026-10-31T14:31:39Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "bebe9878db73de116f266afcbcf141e4de3b5b26",
+    "archive_sha": "747ada267397c1cfb2d181204aa25b7cadb3559b",
+    "commits": [
+      {
+        "sha": "50e26f712a4b808766cd69cca06ba45e2b0b90fd",
+        "archive_sha": "7a3300aaaa41c9093ce4da9c11be974c45e6db41",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:29:36Z",
+        "message": "fix: jackson 2.9.x → 2.18.11 (3.10.x 보안 업데이트)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136016437,
+    "number": 14,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/14",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T14:35:16Z",
+    "updated_at": "2026-10-31T14:35:27Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/4\n\n## 수정 사유\n\n- [ ] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [X] 기타\n\n`json-lib` 2.4(2000~2007년대, 유지보수 종료)를 제거하고 이미 있는 Jackson 2.18.11로 바꿉니다.\n\n## 수정된 소스 내용\n\n- `web-guide/pom.xml`에서 `net.sf.json-lib:json-lib:2.4(jdk15)` 의존성을 제거했습니다.\n- 연락처 파싱 2곳(`EgovContactsiOSAPIController`, `EgovContactsAndroidAPIController`): `JSONObject.fromObject` → `ObjectMapper.readTree`, `getJSONArray` → `get(\"contactsList\")`, `JSONObject.toBean` → `treeToValue`로 바꿨습니다. json-lib의 `toBean`은 알 수 없는 속성을 무시하므로 `FAIL_ON_UNKNOWN_PROPERTIES=false`로 동일하게 맞췄습니다. 파싱 실패는 기존처럼 런타임 예외(`BaseRuntimeException`)로 전파됩니다.\n- 푸시 전송 3곳(`EgovPushDeviceAPIServiceImpl`, `APNSPush`, `APNSPushTest`): `JSONObject` → `ObjectNode`로 바꿨습니다. APNS는 `toString()`을 그대로 `PushNotificationPayload.fromJSON`에 넘기므로 본문 형태가 같습니다. FCM은 `HttpEntity<JSONObject>` 대신 `HttpEntity<String>(writeValueAsString(...))`으로 명시적 JSON 문자열을 보냅니다.\n- 쓰지 않던 `JSONArray ja` 지역 변수 3건을 지웠습니다.\n- springfox 2.9.2는 이번 PR 범위가 아닙니다(아래 한계 참조).\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n단위 테스트 소스가 없어 `mvn package`로 컴파일·패키징을 검증했습니다(JDK 8).\n\n## 테스트 브라우저\n\n- [ ] Chrome\n- [ ] Firefox\n- [ ] Edge\n- [ ] Safari\n- [ ] Opera\n- [ ] Internet Explorer\n- [X] 기타\n\n해당 없음: 서버 의존성 변경입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`. war의 `WEB-INF/lib`에 json-lib가 없고 `jackson-*/2.18.11`이 있음을 확인했습니다.\n- 소스 전체에서 `net.sf.json` 참조가 0건임을 확인했습니다.\n\n## 확인 항목\n\n- [X] 파싱·생성 코드 교체 확인\n- [X] war 패키징 성공 및 lib 확인\n- [ ] maintainer 리뷰 대기\n\n## 한계·미실행 항목\n\n- 실행 중인 서버에서의 연락처 백업·푸시 전송 동작 확인은 미실행입니다. 특히 FCM은 기존에 `HttpEntity<JSONObject>`를 그대로 넘기던 방식에서 명시적 JSON 문자열 방식으로 바뀌었으므로 실서버 확인이 필요합니다.\n- springfox 2.9.2 → springdoc-openapi 교체는 Spring 4.3 비부트 환경이라 대규모 개편 + 실서버 검증이 필요합니다. 별도 이슈로 분리하지 않고 이 이슈에 기록으로 남깁니다.",
+    "title": "deps: json-lib 2.4 제거하고 Jackson으로 교체",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:35:25Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "deps/remove-json-lib",
+    "head_sha": "b8a961fcd8d38f3e6a3227233552d6ab98a21c81",
+    "merged_at": "2026-10-31T14:35:25Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "4be2dd74708991a3d5dd9fba32358b305e00318c",
+    "archive_sha": "b020eb2619fbb03c8ebf5ee7868091d9d45551f4",
+    "commits": [
+      {
+        "sha": "b8a961fcd8d38f3e6a3227233552d6ab98a21c81",
+        "archive_sha": "e75284e8358b5c1a615621eb026d605c2248e638",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:35:05Z",
+        "message": "deps: json-lib 2.4 제거하고 Jackson으로 교체"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136250325,
+    "number": 15,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/15",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T14:58:15Z",
+    "updated_at": "2026-10-31T14:58:27Z",
+    "body": "## 관련 이슈\n\n공식 3.10.2 배포판의 KISA 보안취약점 패치(`EgovWebUtil.filePathBlackList`, `..` 제거)를 `work` 라인에 이식합니다. upstream `main`에도 없습니다.\n\n## 수정 사유\n\n- [X] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [ ] 기타\n\n## 수정된 소스 내용\n\n- 공식 v3.10.2 태그의 `EgovWebUtil.java` 6종(모듈별 동일 기능)을 그대로 가져왔습니다.\n- 업로드·다운로드·삭제 경로의 `new File(기본경로 + 파일명)` 11곳을 `EgovWebUtil.filePathBlackList(...)`로 감쌌습니다.\n- 기존 `DeviceAPIFileUploadValidator.assertSafeStoredFileName` 검사는 그대로 둡니다.\n- 동작 변경은 경로에 `..`가 들어갔을 때 제거되는 것뿐입니다.\n\n## JUnit 테스트\n\n- [ ] JUnit 테스트\n- [X] 수동 테스트\n\n단위 테스트 소스가 없어 `mvn package`로 컴파일·패키징을 검증했습니다(JDK 8).\n\n## 테스트 브라우저\n\n- [X] 기타\n\n해당 없음: 서버 보안 패치입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`.\n\n## 확인 항목\n\n- [X] 공식 패치와 동일한 가드 문구·위치 확인\n- [X] 빌드 성공 확인\n- [ ] maintainer 리뷰 대기\n\n## 한계·미실행 항목\n\n- `..` 외의 우회(`%2e`, 절대경로 등)에 대한 추가 검증은 미실행입니다. 공식 패치와 동일한 수준입니다.\n- 실행 중인 서버에서의 업로드·다운로드 동작 확인은 미실행입니다.",
+    "title": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T14:58:24Z",
+    "labels": [
+      "area:server",
+      "type:bug"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "fix/kve-path-traversal",
+    "head_sha": "7ad5b81162aa0eb9ce29b2fe8e9adc54b1f23b0f",
+    "merged_at": "2026-10-31T14:58:24Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "82f9190c3111451d5de09a1ced6dc448ce8b81a2",
+    "archive_sha": "8de286352adda6562360a9bd8da4b697af1ce673",
+    "commits": [
+      {
+        "sha": "7ad5b81162aa0eb9ce29b2fe8e9adc54b1f23b0f",
+        "archive_sha": "f1c17fcb6974768c90d22a7f1fcb85ac33f7dfec",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:58:10Z",
+        "message": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용 (공식 3.10.2 패치 이식)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136268106,
+    "number": 16,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/16",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:00:05Z",
+    "updated_at": "2026-10-31T15:00:37Z",
+    "body": "공식 v3.10.2 태그의 KISA 보안취약점 패치(`EgovWebUtil.filePathBlackList`, `..` 제거)를 이 라인에 이식합니다. upstream `main`에도 없는 내용입니다.\n\n## 수정된 소스 내용\n\n- 공식 v3.10.2 태그의 `EgovWebUtil.java` 6종을 그대로 가져왔습니다.\n- 업로드·다운로드·삭제 경로의 `new File(기본경로 + 파일명)`을 `EgovWebUtil.filePathBlackList(...)`로 감쌌습니다.\n- 기존 검증 로직은 건드리지 않았습니다. 동작 변경은 경로에 `..`가 들어갔을 때 제거되는 것뿐입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`.\n- 실행 중인 서버에서의 업로드·다운로드 동작 확인은 미실행입니다.",
+    "title": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용 (3.9.x 보안 패치 이식)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:00:35Z",
+    "labels": [
+      "area:server",
+      "type:bug"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "3.9.x",
+    "head": "fix/kve-3.9.x",
+    "head_sha": "8e82bf5ca3a29a98d7077e5c2426192271b43902",
+    "merged_at": "2026-10-31T15:00:35Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "52ecc654999aecf0eedbcde714f6f833290660ea",
+    "archive_sha": "108b7eda6d13920602ef099d7ee821898c05df7b",
+    "commits": [
+      {
+        "sha": "8e82bf5ca3a29a98d7077e5c2426192271b43902",
+        "archive_sha": "d4c177d3c33b5760c4bf040c0e2c52e4fca00b4f",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:59:28Z",
+        "message": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용 (3.9.x 보안 패치 이식)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136269237,
+    "number": 17,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/17",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:00:11Z",
+    "updated_at": "2026-10-31T15:00:41Z",
+    "body": "공식 v3.10.2 태그의 KISA 보안취약점 패치(`EgovWebUtil.filePathBlackList`, `..` 제거)를 이 라인에 이식합니다. upstream `main`에도 없는 내용입니다.\n\n## 수정된 소스 내용\n\n- 공식 v3.10.2 태그의 `EgovWebUtil.java` 6종을 그대로 가져왔습니다.\n- 업로드·다운로드·삭제 경로의 `new File(기본경로 + 파일명)`을 `EgovWebUtil.filePathBlackList(...)`로 감쌌습니다.\n- 기존 검증 로직은 건드리지 않았습니다. 동작 변경은 경로에 `..`가 들어갔을 때 제거되는 것뿐입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`.\n- 실행 중인 서버에서의 업로드·다운로드 동작 확인은 미실행입니다.",
+    "title": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용 (3.10.x 보안 패치 이식)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:00:39Z",
+    "labels": [
+      "area:server",
+      "type:bug"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "3.10.x",
+    "head": "fix/kve-3.10.x",
+    "head_sha": "808e7096fa1f6cffc34cf4886377baa1fd9fe2de",
+    "merged_at": "2026-10-31T15:00:39Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "22c87b9553a8bc35421367f28e356b073e20f903",
+    "archive_sha": "dd79803c86e07c2e635f44d341e2468baa9531db",
+    "commits": [
+      {
+        "sha": "808e7096fa1f6cffc34cf4886377baa1fd9fe2de",
+        "archive_sha": "24c48373a54d795f1459ca3f230f7b1be6f5b311",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:59:40Z",
+        "message": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용 (3.10.x 보안 패치 이식)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136271038,
+    "number": 18,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/18",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:00:20Z",
+    "updated_at": "2026-10-31T15:00:45Z",
+    "body": "공식 v3.10.2 태그의 KISA 보안취약점 패치(`EgovWebUtil.filePathBlackList`, `..` 제거)를 이 라인에 이식합니다. upstream `main`에도 없는 내용입니다.\n\n## 수정된 소스 내용\n\n- 공식 v3.10.2 태그의 `EgovWebUtil.java` 6종을 그대로 가져왔습니다.\n- 업로드·다운로드·삭제 경로의 `new File(기본경로 + 파일명)`을 `EgovWebUtil.filePathBlackList(...)`로 감쌌습니다.\n- 기존 검증 로직은 건드리지 않았습니다. 동작 변경은 경로에 `..`가 들어갔을 때 제거되는 것뿐입니다.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `BUILD SUCCESS`.\n- 실행 중인 서버에서의 업로드·다운로드 동작 확인은 미실행입니다.",
+    "title": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용 (4.3.x 보안 패치 이식)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:00:43Z",
+    "labels": [
+      "area:server",
+      "type:bug"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "4.3.x",
+    "head": "fix/kve-4.3.x",
+    "head_sha": "ee27a22ea85c9cc66205ae9e63e2a4d7521d0913",
+    "merged_at": "2026-10-31T15:00:43Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "6c2cb6478a2ad13ceb0212fa42c63d76967e5c7e",
+    "archive_sha": "cc21da47aa620b9bdd4c6bea87d6c543b08ddccd",
+    "commits": [
+      {
+        "sha": "ee27a22ea85c9cc66205ae9e63e2a4d7521d0913",
+        "archive_sha": "df9e780520d4030f96c7a940ba6ffe409dda1f5d",
+        "author": "leejongyoung",
+        "date": "2026-10-31T14:59:35Z",
+        "message": "fix: KVE-2026-0130 파일 경로 블랙리스트 적용 (4.3.x 보안 패치 이식)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136386545,
+    "number": 32,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/32",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:11:43Z",
+    "updated_at": "2026-10-31T15:12:02Z",
+    "body": "## 관련 이슈\n\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/20 (fileupload)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/21 (security-crypto, 완화로 대응)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/22 (log4j 제외)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/26 (KVE 잔여 확인)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/27 (README 일부)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/28 (CI)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/29 (위생 일부)\nhttps://github.com/leejongyoung/egovframe-mobile-device-api-legacy/issues/30 (테스트 기반)\n\n## 수정 사유\n\n- [X] 버그수정\n- [ ] 기능개선\n- [ ] 기능추가\n- [ ] 기타\n\n## 수정된 소스 내용\n\n- `commons-fileupload` 1.3.3 → 1.6.0(commons-io 2.19 전이).\n- `javapns`에서 `log4j:log4j` 제외 + `log4j-over-slf4j:1.7.36` 추가(slf4j-api 1.7.25와 같은 1.7계).\n- 미사용 `json-simple:1.1.1` 의존성 제거.\n- `spring-security-crypto`는 4.2.20 유지(Spring 4.3 라인이라 5.x로 올리면 런타임이 깨짐). 대신 `DeviceAPIPasswordUtil`에 BCrypt 72바이트 길이 제한을 넣어 CVE-2025-22228을 완화.\n- KVE 잔여 `new File` 2곳은 고정 파일명이라 감쌀 필요 없음(확인함).\n- 단위 테스트 12건 추가 + surefire `skipTests`·`forkMode` 제거(JDK 8, JUnit 4.13.2).\n- Firebase Admin SDK 키 추적 해제 + `.gitignore` 등록. `google-services.json`은 유지(클라이언트 설정, 빌드에 필요).\n- node_modules·`.idea`·`xcuserdata` 추적 해제(약 19,000건). Eclipse 설정·libs는 유지.\n- README: 버전 매핑 첫인상 문구, swagger 표기, 지원 버전 표(fileupload 1.6.0), WAR 파일명 안내, 점검 보고서 문구 수정.\n- CI 워크플로 추가(Temurin 8, `mvn -B package`).\n\n## JUnit 테스트\n\n- [X] JUnit 테스트\n- [ ] 수동 테스트\n\n## 테스트 브라우저\n\n- [X] 기타\n\n해당 없음.\n\n## 검증 결과\n\n- `mvn -B package` (JDK 8): `Tests run: 12, Failures: 0, Errors: 0` + `BUILD SUCCESS`.\n- war의 `WEB-INF/lib`에 fileupload-1.6.0, log4j 1.x 부재, jackson 2.18.11 확인.\n\n## 확인 항목\n\n- [X] 테스트 12건 통과\n- [X] war 구성 확인\n- [ ] maintainer 리뷰 대기\n\n## 한계·미실행 항목\n\n- 실행 중인 서버에서의 업로드·푸시·로그인 동작 확인은 미실행입니다.\n- springfox 교체·mysql 8 상향은 별도 이슈로 남깁니다.",
+    "title": "fix: 의존성 보안 상향·테스트 기반·위생 정리 묶음",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:11:57Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "deps/work-security-batch",
+    "head_sha": "9482ae546b3eacf480831849707024b33293f7d7",
+    "merged_at": "2026-10-31T15:11:57Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "944c0f0c4549be1f6ded6b93df36e64d44a99df7",
+    "archive_sha": "72449336a7b95bbd4b0cbf8eded5dfed3603547a",
+    "commits": [
+      {
+        "sha": "3902acb7bf774936bf201743a174d565e7341068",
+        "archive_sha": "ca8d39baef47950bbc87e1ac6943ad9b17e4383c",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:07:35Z",
+        "message": "fix: commons-fileupload 1.6·log4j 1.x 제외·BCrypt 길이 제한"
+      },
+      {
+        "sha": "9842932a625c2e73e3ab8a1de90518843444d8db",
+        "archive_sha": "2ad9b6ba60926800e146e23673a3facb50226fc1",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:09:14Z",
+        "message": "test: 단위 테스트 12건 추가하고 surefire skip 해제"
+      },
+      {
+        "sha": "9482ae546b3eacf480831849707024b33293f7d7",
+        "archive_sha": "f9adb727d97bfa44e3148db0d567118d30ba5263",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:11:16Z",
+        "message": "docs: README 정합성·CI 추가·추적 산출물 정리"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136443782,
+    "number": 33,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/33",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:16:54Z",
+    "updated_at": "2026-10-31T15:17:34Z",
+    "body": "work PR #32와 동일한 묶음을 이 라인에 이식합니다. fileupload 1.6.0, log4j 1.x 제외, BCrypt 길이 제한, json-lib 제거·Jackson 교체(jaxb 포함), 단위 테스트 12건 + surefire unskip, KVE 잔여 확인, README·CI·Firebase·위생 정리. `mvn -B package` BUILD SUCCESS + Tests 12건 통과 확인됨(에이전트 검증). 실행 중인 서버에서의 동작 확인은 미실행입니다.",
+    "title": "fix: work 보안·테스트·위생 묶음 백포트 (3.9.x)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:17:28Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "3.9.x",
+    "head": "fix/work-batch-3.9.x",
+    "head_sha": "8d015ce951d7fe19d935a517f97291f28976edea",
+    "merged_at": "2026-10-31T15:17:28Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "4e92ffb6b8a8ee17cdf5ad4b97ef26d636d54378",
+    "archive_sha": "a24e5181a3f43646673bc208168ab99f725fff5b",
+    "commits": [
+      {
+        "sha": "7467b9fe6a2ee6cb5ba55e676be26bdda2e5a669",
+        "archive_sha": "e663cf1b0067cb1637e233cc4f76fb0bc5af1d3d",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:15:12Z",
+        "message": "fix: 의존성 정리와 BCrypt 길이 제한, json-lib을 Jackson으로 교체\n\n- commons-fileupload 1.3.3 → 1.6.0\n- javapns-jdk16에서 log4j 1.x 제외, log4j-over-slf4j 1.7.36 추가\n- 미사용 json-simple 직접 의존, json-lib 2.4, jaxb-impl 2.1.14 제거\n- json-lib 사용처(연락처 컨트롤러, APNS/FCM 푸시)를 Jackson ObjectMapper로 교체\n- DeviceAPIPasswordUtil: 72바이트 초과 입력 거부 (CVE-2025-22228 완화)\n- JUnit 4.13.2 추가, surefire skipTests/forkMode 제거, 단위 테스트 12건 추가"
+      },
+      {
+        "sha": "7cadf6ee0309ba6d77a130d84db2eef7248b8cdb",
+        "archive_sha": "d51c32177dd0545e2cf95dbbade515c4d6a9c815",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:15:39Z",
+        "message": "docs: README 정합성 정리(지원 버전 실측값·배지·WAR 파일명)와 CI 워크플로 추가"
+      },
+      {
+        "sha": "8d015ce951d7fe19d935a517f97291f28976edea",
+        "archive_sha": "c69f375002ea9d154c221caf2544657224b922e9",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:16:03Z",
+        "message": "chore: node_modules·.idea·xcuserdata·.gradle 추적 해제 및 Firebase Admin SDK 키 파일 추적 제거"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136445386,
+    "number": 34,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/34",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:17:03Z",
+    "updated_at": "2026-10-31T15:17:41Z",
+    "body": "work PR #32와 동일한 묶음을 이 라인에 이식합니다. fileupload 1.6.0, log4j 1.x 제외, BCrypt 길이 제한, json-lib 제거·Jackson 교체(jaxb 포함), 단위 테스트 12건 + surefire unskip, KVE 잔여 확인, README·CI·Firebase·위생 정리. `mvn -B package` BUILD SUCCESS + Tests 12건 통과 확인됨(에이전트 검증). 실행 중인 서버에서의 동작 확인은 미실행입니다.",
+    "title": "fix: work 보안·테스트·위생 묶음 백포트 (3.10.x)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:17:36Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "3.10.x",
+    "head": "fix/work-batch-3.10.x",
+    "head_sha": "0af6cc2e1fa5c460193c9f7a5917afe66668a81e",
+    "merged_at": "2026-10-31T15:17:36Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "3d20dcfc9c160387fac892682dfe795075af5d35",
+    "archive_sha": "d4783bd6be6702dde35bc495075d426d5487b895",
+    "commits": [
+      {
+        "sha": "4967929f2cd21ad511b18270012623e0de0d1e55",
+        "archive_sha": "e3e368d45514af94909373c6d3c3dc875af78f1b",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:15:57Z",
+        "message": "chore: node_modules·xcuserdata·Firebase Admin SDK 키 추적 해제\n\n- 의존성 설치물(node_modules)과 Xcode 사용자 상태(xcuserdata)를 git 추적에서 제외(.gitignore에는 이미 규칙 있음)\n- 추적 중이던 [인증 파일 표기 생략]-*.json 제거 및 .gitignore에 **/*-[인증 파일 표기 생략]-*.json 추가\n  (globals.properties의 Globals.fcmSdk 값은 그대로이므로 로컬에서 별도 키 파일을 두어야 FCM이 동작한다)\n- google-services.json, Eclipse 설정, libs, gradle-wrapper는 유지"
+      },
+      {
+        "sha": "ad196bf4129a27fa18a0eddd0ad51712b1b331c7",
+        "archive_sha": "3910aca9648a474d265e702c953dd45d40d842d7",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:16:03Z",
+        "message": "build: 취약 의존성 정리 및 json-lib을 Jackson으로 교체\n\n- commons-fileupload 1.3.3 → 1.6.0\n- javapns-jdk16에서 log4j:log4j 제외, log4j-over-slf4j 1.7.36 추가\n- 미사용 json-simple 직접 선언, json-lib 2.4(jdk15), jaxb-impl 2.1.14 제거\n- junit 4.13.2(test) 추가, surefire의 skipTests·forkMode 제거\n- 연락처 컨트롤러/푸시/APNS의 net.sf.json 사용을 Jackson(ObjectMapper·ObjectNode)으로 교체(알 수 없는 속성은 무시)"
+      },
+      {
+        "sha": "990e138e323c8883fbc6d10ea405ca81ce89efda",
+        "archive_sha": "903afdd047145bc5376382c94b32206a4d7cdf28",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:16:08Z",
+        "message": "fix: BCrypt 72바이트 초과 입력 거부, iOS 카메라 업로드 경로 검증, 단위 테스트 추가\n\n- DeviceAPIPasswordUtil: 72바이트 초과 비밀번호는 encode에서 IllegalArgumentException, matches에서 false (CVE-2025-22228 완화)\n- EgovCameraiOSMngUtil: 업로드 파일 경로를 EgovWebUtil.filePathBlackList로 검증\n- DeviceAPIPasswordUtilTest 6건, EgovWebUtilTest 6건 추가"
+      },
+      {
+        "sha": "0af6cc2e1fa5c460193c9f7a5917afe66668a81e",
+        "archive_sha": "c48b1276e9dee7e7819e8cc21f1f38564c9a413a",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:16:08Z",
+        "message": "docs/ci: README 지원 버전·배지 갱신, Maven CI 워크플로 추가\n\n- README: eGovFrame/Java/Spring 배지, 버전 매핑표에 3.10.x 명시, WAR 파일명 안내, 지원 버전 표(fileupload 1.6.0, jackson-databind 2.18.11, springfox-swagger2/-ui 2.9.2) 실측값 반영\n- .github/workflows/maven.yml 추가(3.10.x 브랜치 대상, JDK 8)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136446870,
+    "number": 35,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/35",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:17:10Z",
+    "updated_at": "2026-10-31T15:17:45Z",
+    "body": "work PR #32와 동일한 묶음을 이 라인에 이식합니다. fileupload 1.6.0, log4j 1.x 제외, BCrypt 길이 제한, json-lib 제거·Jackson 교체(jaxb 포함), 단위 테스트 12건 + surefire unskip, KVE 잔여 확인, README·CI·Firebase·위생 정리. `mvn -B package` BUILD SUCCESS + Tests 12건 통과 확인됨(에이전트 검증). 실행 중인 서버에서의 동작 확인은 미실행입니다.",
+    "title": "fix: work 보안·테스트·위생 묶음 백포트 (4.3.x)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:17:43Z",
+    "labels": [
+      "area:server",
+      "type:update"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "4.3.x",
+    "head": "fix/work-batch-4.3.x",
+    "head_sha": "99191e211855c9dc76584a97cd91ad0fb8a682a2",
+    "merged_at": "2026-10-31T15:17:43Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "032a9f537cef298f44d1e197741b5a1112d7a44a",
+    "archive_sha": "1595b0f2411029b8a53614414a4e25c7b3185a39",
+    "commits": [
+      {
+        "sha": "f18c2f99ff5630d9b3514c5e3ee012832363a60e",
+        "archive_sha": "af078836d832c756c2529d591ae66701572fa524",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:14:29Z",
+        "message": "fix: 의존성 보안 정비 및 json-lib 제거 (4.3.x)\n\n- commons-fileupload 1.3.3 → 1.6.0\n- javapns-jdk16의 log4j 1.x 제외, log4j-over-slf4j 1.7.36 추가\n- json-lib(net.sf.json) 제거, Jackson ObjectMapper/ObjectNode로 교체 (work #14와 동일 패턴)\n  - 연락처 JSON 파싱: readTree + treeToValue (FAIL_ON_UNKNOWN_PROPERTIES=false)\n  - FCM 푸시: HttpEntity<String>(writeValueAsString(...))\n- 코드에서 쓰지 않는 직접 json-simple 의존성 제거 (gcm-server 전이 의존성으로는 유지)\n- junit 4.13.2(test) 추가, surefire의 skipTests/forkMode 제거\n- DeviceAPIPasswordUtil: BCrypt 72바이트 초과 입력 거부 (CVE-2025-22228 방어적 완화)\n- 단위 테스트 추가: DeviceAPIPasswordUtilTest, EgovWebUtilTest (12건)"
+      },
+      {
+        "sha": "06131a682068eb5d79188e73600a70b43c97bc40",
+        "archive_sha": "8a16dae9ef2dee1de5ad975db6a03d677c6b800b",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:14:40Z",
+        "message": "docs: README 지원 버전·WAR 파일명 실측값 반영 (4.3.x)\n\n- commons-fileupload 1.6.0, springfox-swagger2/-ui 표기\n- WAR 파일명 안내 추가"
+      },
+      {
+        "sha": "99191e211855c9dc76584a97cd91ad0fb8a682a2",
+        "archive_sha": "afe7b55ce25053801a3dcb1bcc8f15a30a9f6319",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:14:58Z",
+        "message": "chore: 추적 불필요 파일 정리 및 Firebase 서비스 계정 키 추적 해제 (4.3.x)\n\n- node_modules / .idea / xcuserdata 추적 해제 (git rm --cached, 파일은 작업 트리에 유지)\n- [인증 파일 표기 생략]-*.json 추적 해제, .gitignore에 **/*-[인증 파일 표기 생략]-*.json 추가\n- google-services.json, Eclipse 설정, libs, gradle-wrapper는 유지"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6136695573,
+    "number": 36,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/36",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T15:43:03Z",
+    "updated_at": "2026-10-31T15:43:17Z",
+    "body": "이 브랜치는 RTE 4.3.1로 빌드되므로 배지도 패치 버전까지 명시합니다. 배지 URL HTTP 200 확인.",
+    "title": "docs: eGovFrame 배지 4.3 → 4.3.1 (실제 빌드 버전 명시)",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T15:43:15Z",
+    "labels": [
+      "area:docs",
+      "type:docs"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "4.3.x",
+    "head": "docs/badge-431",
+    "head_sha": "b5e1743381c7f286b57ee287f36c984d5a834f44",
+    "merged_at": "2026-10-31T15:43:15Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "35480ea32a3253b19d4f73e01b9f270c76b23727",
+    "archive_sha": "7ba85f9f9e2114d696b5bb03045fe2c6450ce5f7",
+    "commits": [
+      {
+        "sha": "b5e1743381c7f286b57ee287f36c984d5a834f44",
+        "archive_sha": "4941a39a48df9e3f9ac1e560719f99a230725bb7",
+        "author": "leejongyoung",
+        "date": "2026-10-31T15:42:52Z",
+        "message": "docs: eGovFrame 배지 4.3 → 4.3.1 (실제 빌드 버전 명시)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 6137126079,
+    "number": 37,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/37",
+    "author": "leejongyoung",
+    "created_at": "2026-10-31T16:27:05Z",
+    "updated_at": "2026-10-31T16:27:19Z",
+    "body": "배지 버전이 `pom.xml`의 선언 값(`egovframework.rte.version` 3.10.0)과 정확히 일치하게 합니다. 자사 도구(`egovframe-badge`)도 같은 값을 뱉습니다. URL HTTP 200 확인.",
+    "title": "docs: eGovFrame 배지 3.10 → 3.10.0",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-10-31T16:27:17Z",
+    "labels": [
+      "area:docs",
+      "type:docs"
+    ],
+    "comments": 0,
+    "kind": "pulls",
+    "base": "work",
+    "head": "docs/badge-full-version",
+    "head_sha": "c3526c0f5892e5a9ebddd079d88275ceba73f37a",
+    "merged_at": "2026-10-31T16:27:16Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "64dcf2a7f4f4d544385bc98781bc4b0271e1b9ba",
+    "archive_sha": "98393f421c67f1f15faa62529b31b908e1009ce3",
+    "commits": [
+      {
+        "sha": "c3526c0f5892e5a9ebddd079d88275ceba73f37a",
+        "archive_sha": "0caa69692b6338b4ca96e7a167fa73703729cf5e",
+        "author": "leejongyoung",
+        "date": "2026-10-31T16:27:00Z",
+        "message": "docs: eGovFrame 배지 3.10 → 3.10.0 (선언 버전과 일치)"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 7305650926,
+    "number": 40,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/40",
+    "author": "leejongyoung",
+    "created_at": "2026-12-27T07:15:35Z",
+    "updated_at": "2026-12-27T07:22:43Z",
+    "body": "구현 #38 · 상시 관제 #39\n\n[lovehk67/egovframe-mobile-device-api](https://github.com/lovehk67/egovframe-mobile-device-api/pulls)의 전체 열린 PR·최근 종료 구분·현재 커밋의 Actions·관련 이슈를 #39 에 기록합니다. 매일 또는 수동으로 실행하며 변경이 없으면 쓰지 않습니다. [공용 스크립트](https://github.com/leejongyoung/egovframe-docs/commit/fc147f6aae6c295bfa6f26d7b871beb86c4047ea)는 SHA로 고정하고 실행 포크의 이슈에만 쓰기 권한을 부여합니다.\n\n### 검증\n`actionlint .github/workflows/upstream-pr-monitor.yml` 통과. 공용 관제 회귀 테스트 9건 통과.\n\n병합 후 실제 Actions의 게시 및 재실행 결과를 구현 이슈에 남깁니다. 포크 운영 전용이며 원본에는 제출하지 않습니다.",
+    "title": "ci: 포크 이슈에 업스트림 PR 관제 자동화 적용",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-12-27T07:17:05Z",
+    "labels": [],
+    "comments": 1,
+    "kind": "pulls",
+    "base": "work",
+    "head": "ci/38-upstream-pr-monitor",
+    "head_sha": "d67305db06c144594044b802567b74049e6a78d3",
+    "merged_at": "2026-12-27T07:17:05Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "66b466a857c7225dc6cea1788f283815207271d9",
+    "archive_sha": "cc19e7426fc8666ccafdd605395a41f6d7941729",
+    "commits": [
+      {
+        "sha": "d67305db06c144594044b802567b74049e6a78d3",
+        "archive_sha": "346ee011b9b0286e6d87846ee0113c517a32f76c",
+        "author": "leejongyoung",
+        "date": "2026-12-27T07:15:16Z",
+        "message": "ci: 포크 이슈에 업스트림 PR 관제 자동화 적용\n\nRefs: #38, #39"
+      }
+    ],
+    "reviews": []
+  },
+  {
+    "id": 7307313064,
+    "number": 42,
+    "html_url": "https://github.com/leejongyoung/egovframe-mobile-device-api-legacy/pull/42",
+    "author": "leejongyoung",
+    "created_at": "2026-12-27T09:33:05Z",
+    "updated_at": "2026-12-27T09:37:52Z",
+    "body": "관련 이슈: #41 · 관제 #39 · [공용 제출기](https://github.com/leejongyoung/egovframe-docs/commit/4b1a7b774dd30bb1f3203733e887090ff9a41a4a)\n\n지정한 포크의 병합 PR만 lovehk67/egovframe-mobile-device-api의 최신 master 위에 적용합니다. 포크 자동화와 AI 설정은 제외하며 기존 제출 브랜치를 수정하지 않습니다. 내 공식 제출 PR의 브랜치와 변경 경로를 관제합니다. 이 PR 자체는 work 전용이며 원본에는 제출하지 않습니다.\n\n전체 이력 클론에서 미리보기:\n\n```sh\nscripts/open_upstream_pr.sh work master --pr \"$PR\" --issue \"$ISSUE\" --title \"$TITLE\"\n```\n\n포크 PR 본문에 선행 이슈를 연결하고, diff 검토 후 명시적으로 --publish를 추가할 때만 새 브랜치와 PR을 만듭니다. 여러 변경은 --pr을 반복합니다.\n\n공통 회귀 27건, actionlint와 이 저장소의 고정 SHA 실행기 로딩 검증 통과. Docs 실제 변경 대조 및 모바일 포크의 충돌·관제 전용 변경 차단을 확인했습니다.",
+    "title": "ci: upstream-submit에 선택한 변경만 반영하고 포크 도구 유입 검사",
+    "state": "closed",
+    "state_reason": null,
+    "closed_at": "2026-12-27T09:35:06Z",
+    "labels": [],
+    "comments": 1,
+    "kind": "pulls",
+    "base": "work",
+    "head": "infra/41-clean-submissions",
+    "head_sha": "252e89bd44eb115629b3c97728b2a3316e39278d",
+    "merged_at": "2026-12-27T09:35:06Z",
+    "merged_by": "leejongyoung",
+    "merge_commit_sha": "788ba79e625b236a752a8f53c8fef22ba55cd414",
+    "archive_sha": "3c77fa89a31fb098ce763cc1ee26c0c2caa0be49",
+    "commits": [
+      {
+        "sha": "252e89bd44eb115629b3c97728b2a3316e39278d",
+        "archive_sha": "0e676d26ba5c0e8bfb123f87d1767ad49c1daa55",
+        "author": "leejongyoung",
+        "date": "2026-12-27T09:31:55Z",
+        "message": "ci: 검토된 포크 PR만 upstream-submit에 선별하고 제외 경로 검사\n\nRefs: #41"
+      }
+    ],
+    "reviews": []
+  }
+]
