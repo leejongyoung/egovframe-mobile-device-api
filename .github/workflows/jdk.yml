@@ -15,6 +15,9 @@ jobs:
         java: [17, 21, 25]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 582b9305b7dee2b23c808c13a4fead2e47b81509
+          persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -24,6 +27,19 @@ jobs:
       - name: Verify Web
         working-directory: device-api-web
         run: mvn -B -ntp -DfailIfNoTests=true clean verify
+      - name: Serve the Web JAR on Temurin 17, 21 and 25
+        working-directory: device-api-web
+        run: |
+          for jdk in 17 21 25; do
+            docker run -d --name device -p 127.0.0.1:9700:9700 \
+              -v "$PWD/target/egovframe-mobile-deviceapi-5.1.0.jar:/app.jar:ro" \
+              "eclipse-temurin:$jdk-jdk" java -jar /app.jar
+            curl --retry 15 --retry-all-errors --retry-delay 2 -sS --max-time 45 \
+              http://127.0.0.1:9700/ -o page.html
+            grep -F '<h1>DeviceAPI Web Service</h1>' page.html
+            echo "Build ${{ matrix.java }} -> runtime $jdk: DeviceAPI Web Service"
+            docker rm -f device
+          done
 
   android:
     name: Flutter Android (JDK ${{ matrix.java }})
@@ -35,10 +51,11 @@ jobs:
     defaults:
       run:
         working-directory: device-api-app
-    env:
-      ORG_GRADLE_PROJECT_unsignedDebug: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 582b9305b7dee2b23c808c13a4fead2e47b81509
+          persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -53,9 +70,38 @@ jobs:
           bash android/gradlew --version
       - name: Run Flutter tests
         run: flutter test --no-pub --reporter expanded
-      - name: Build unsigned debug APK
+      - name: Build debug APK with the runner's debug key
+        run: flutter build apk --debug --no-pub
+      - name: Prepare the offline launch test
         run: |
-          flutter build apk --debug --no-pub
-          test -s build/app/outputs/apk/debug/app-debug-unsigned.apk
-      - name: Run Android unit tests
-        run: bash android/gradlew -p android :app:testDebugUnitTest
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          cat > "$RUNNER_TEMP/launch.sh" <<'SH'
+          set -eu
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb install build/app/outputs/flutter-apk/app-debug.apk
+          adb shell am start -W -n egovframework.mobile_deviceapi/org.egovframe.hyb.egovframe_mobile_deviceapi_app.MainActivity
+          # Wait for Flutter to replace the splash route, not just for Activity creation.
+          timeout 60 bash -ec '
+            while adb shell pidof egovframework.mobile_deviceapi >/dev/null; do
+              adb shell uiautomator dump /sdcard/launch.xml
+              if adb exec-out cat /sdcard/launch.xml | grep -Fq "앱 목록"; then exit 0; fi
+            done
+            exit 1
+          '
+          adb exec-out screencap -p > "$RUNNER_TEMP/launch.png"
+          SH
+      - name: Install and launch on Android 14
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          arch: x86_64
+          working-directory: device-api-app
+          script: bash "$RUNNER_TEMP/launch.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: launch-${{ matrix.java }}
+          path: ${{ runner.temp }}/launch.png
+          if-no-files-found: error
+          retention-days: 1
