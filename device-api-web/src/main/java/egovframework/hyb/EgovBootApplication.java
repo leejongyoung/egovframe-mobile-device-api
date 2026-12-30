@@ -2,6 +2,7 @@ package egovframework.hyb;
 
 import java.security.Principal;
 
+import org.egovframe.boot.security.EgovSecurityConfiguration;
 import org.egovframe.rte.psl.dataaccess.mapper.EgovMapper;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.servlet.http.HttpServletRequest;
 
-@SpringBootApplication
+@SpringBootApplication(exclude = EgovSecurityConfiguration.class)
 @MapperScan(basePackages = "egovframework.hyb", annotationClass = EgovMapper.class, sqlSessionFactoryRef = "sqlSession")
 public class EgovBootApplication {
 

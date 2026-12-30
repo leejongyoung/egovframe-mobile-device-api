@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import egovframework.hyb.mbl.aic.service.AiChatAPIVO;
 import egovframework.hyb.mbl.aic.service.EgovAiChatAPIService;
@@ -41,7 +41,8 @@ public class EgovAiChatAPIController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(EgovAiChatAPIController.class);
 
-	private final ObjectMapper objectMapper = new ObjectMapper();
+	@Resource
+	private ObjectMapper objectMapper;
 	/** SSE 중계 스레드 상한. 초과 요청은 큐에서 대기한다. */
 	private static final int SSE_MAX_THREADS = 16;
 

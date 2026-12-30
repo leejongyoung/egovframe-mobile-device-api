@@ -11,7 +11,7 @@ import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 
 import egovframework.hyb.mbl.aic.client.EgovAiRagClient;
 import egovframework.hyb.mbl.aic.service.AiChatAPIVO;

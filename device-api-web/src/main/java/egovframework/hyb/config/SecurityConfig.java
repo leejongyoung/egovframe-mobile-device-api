@@ -3,18 +3,29 @@ package egovframework.hyb.config;
 import java.util.List;
 
 import org.egovframe.boot.security.EgovDatabaseAuthorizationManager;
+import org.egovframe.boot.security.EgovSecurityConfiguration;
+import org.egovframe.boot.security.EgovSecurityProperties;
 import org.egovframe.boot.security.bean.EgovReloadableFilterInvocationSecurityMetadataSource;
+import org.egovframe.boot.security.userdetails.jdbc.EgovJdbcUserDetailsManager;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchyAuthoritiesMapper;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.util.StringUtils;
 
@@ -27,9 +38,33 @@ import org.springframework.util.StringUtils;
  * 같은 계정·같은 권한 규칙으로 인증하는 필터 체인을 추가한다. 헤더가 없는 요청은 간소화서비스의
  * 폼 로그인 체인이 처리한다.
  */
-@Configuration
+@Configuration(proxyBeanMethods = false)
+@EnableWebSecurity
+@EnableConfigurationProperties(EgovSecurityProperties.class)
 @ConditionalOnProperty(prefix = "Globals", name = "Auth", havingValue = "security")
-public class SecurityConfig {
+public class SecurityConfig extends EgovSecurityConfiguration {
+
+	public SecurityConfig(EgovSecurityProperties properties) {
+		super(properties);
+	}
+
+	// 간소화서비스의 DB 조회와 폼 로그인은 유지하고 Security 7에서 바뀐 생성 방식만 적용합니다.
+	@Override
+	@Bean
+	public RoleHierarchy roleHierarchy(@Qualifier("hierarchyStrings") ObjectProvider<String> hierarchyStrings) {
+		return RoleHierarchyImpl.fromHierarchy(hierarchyStrings.getObject());
+	}
+
+	@Override
+	@Bean
+	public AuthenticationManager authenticationManager(EgovJdbcUserDetailsManager jdbcUserService,
+			@Qualifier("passwordEncoder") PasswordEncoder passwordEncoder,
+			@Qualifier("roleHierarchy") RoleHierarchy roleHierarchy) {
+		DaoAuthenticationProvider provider = new DaoAuthenticationProvider(jdbcUserService);
+		provider.setPasswordEncoder(passwordEncoder);
+		provider.setAuthoritiesMapper(new RoleHierarchyAuthoritiesMapper(roleHierarchy));
+		return new ProviderManager(provider);
+	}
 
 	@Bean
 	@Order(1)

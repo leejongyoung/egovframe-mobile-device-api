@@ -15,8 +15,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.annotation.Resource;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * egovframe-ai-rag REST 클라이언트.
@@ -32,7 +33,8 @@ public class EgovAiRagClient {
 			.connectTimeout(Duration.ofSeconds(10))
 			.build();
 
-	private final ObjectMapper objectMapper = new ObjectMapper();
+	@Resource
+	private ObjectMapper objectMapper;
 
 	private static final long DEFAULT_MODEL_CACHE_MS = 5 * 60 * 1000L;
 
@@ -238,10 +240,10 @@ public class EgovAiRagClient {
 		try {
 			JsonNode node = objectMapper.readTree(data);
 			if (node != null && node.hasNonNull("token")) {
-				return node.get("token").asText();
+				return node.get("token").asString();
 			}
-			if (node != null && node.isTextual()) {
-				return node.asText();
+			if (node != null && node.isString()) {
+				return node.asString();
 			}
 			if (node != null && node.isObject()) {
 				return null;
@@ -280,7 +282,7 @@ public class EgovAiRagClient {
 				if (response.statusCode() >= 200 && response.statusCode() < 300) {
 					JsonNode node = objectMapper.readTree(response.body());
 					if (node != null && node.hasNonNull("defaultModel")) {
-						String name = node.get("defaultModel").asText("").trim();
+						String name = node.get("defaultModel").asString("").trim();
 						if (!name.isBlank()) {
 							cachedDefaultModel = name;
 							cachedDefaultModelAt = System.currentTimeMillis();
@@ -342,10 +344,10 @@ public class EgovAiRagClient {
 				JsonNode node = objectMapper.readTree(response.body());
 				if (node != null) {
 					if (node.hasNonNull("sessionId")) {
-						return node.get("sessionId").asText();
+						return node.get("sessionId").asString();
 					}
 					if (node.hasNonNull("id")) {
-						return node.get("id").asText();
+						return node.get("id").asString();
 					}
 				}
 			}
@@ -408,22 +410,22 @@ public class EgovAiRagClient {
 			if (node == null || node.isMissingNode() || node.isNull()) {
 				return body.trim();
 			}
-			if (node.isTextual()) {
-				return node.asText();
+			if (node.isString()) {
+				return node.asString();
 			}
 			if (node.hasNonNull("answer")) {
-				return node.get("answer").asText();
+				return node.get("answer").asString();
 			}
 			if (node.hasNonNull("token")) {
-				return node.get("token").asText();
+				return node.get("token").asString();
 			}
 			if (node.hasNonNull("content")) {
-				return node.get("content").asText();
+				return node.get("content").asString();
 			}
 			if (node.has("result") && node.get("result").has("output")) {
 				JsonNode outputNode = node.get("result").get("output");
-				if (outputNode != null && outputNode.isTextual()) {
-					return outputNode.asText();
+				if (outputNode != null && outputNode.isString()) {
+					return outputNode.asString();
 				}
 			}
 			return body.trim();

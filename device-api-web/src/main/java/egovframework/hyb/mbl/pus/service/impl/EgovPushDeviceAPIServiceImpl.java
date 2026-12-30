@@ -14,14 +14,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import com.google.auth.oauth2.GoogleCredentials;
 
@@ -53,7 +50,7 @@ public class EgovPushDeviceAPIServiceImpl extends EgovAbstractServiceImpl implem
 	@Resource(name = "PushDeviceAPIDAO")
 	private PushDeviceAPIDAO pushDeviceAPIDAO;
 
-	private final RestTemplate restTemplate = new RestTemplate();
+	private final RestClient restClient = RestClient.create();
 
 	@Override
 	public List<PushDeviceAPIVO> selectPushDeviceList(PushDeviceAPIVO searchVO) {
@@ -125,10 +122,6 @@ public class EgovPushDeviceAPIServiceImpl extends EgovAbstractServiceImpl implem
 			}
 			googleCredentials.refreshIfExpired();
 
-			HttpHeaders headers = new HttpHeaders();
-			headers.setBearerAuth(googleCredentials.getAccessToken().getTokenValue());
-			headers.setContentType(MediaType.APPLICATION_JSON);
-
 			Map<String, Object> notification = new LinkedHashMap<>();
 			notification.put("title", "FCM Test Title");
 			notification.put("body", pushMessage);
@@ -137,8 +130,11 @@ public class EgovPushDeviceAPIServiceImpl extends EgovAbstractServiceImpl implem
 			message.put("token", pushRegId);
 			message.put("notification", notification);
 
-			ResponseEntity<String> res = restTemplate.exchange(fcmRequestPath, HttpMethod.POST,
-					new HttpEntity<>(Map.of("message", message), headers), String.class);
+			ResponseEntity<Void> res = restClient.post().uri(fcmRequestPath)
+					.headers(headers -> headers.setBearerAuth(googleCredentials.getAccessToken().getTokenValue()))
+					.contentType(MediaType.APPLICATION_JSON)
+					.body(Map.of("message", message))
+					.retrieve().toBodilessEntity();
 			LOGGER.info("FCM send result: status={}", res.getStatusCode());
 			return res.getStatusCode() == HttpStatus.OK ? 0 : 1;
 		} catch (FileNotFoundException fnfe) {
